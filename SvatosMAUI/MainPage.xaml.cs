@@ -1,24 +1,39 @@
-﻿namespace SvatosMAUI
+﻿namespace SvatosMAUI;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
+    }
 
-        public MainPage()
-        {
-            InitializeComponent();
-        }
+    // OTEVŘÍT MENU
+    private async void OpenMenu(object sender, EventArgs e)
+    {
+        Overlay.IsVisible = true;
+        await Drawer.TranslateTo(0, 0, 200);
+    }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
-        {
-            count++;
+    // ZAVŘÍT MENU
+    private async void CloseMenu(object sender, EventArgs e)
+    {
+        await Drawer.TranslateTo(-220, 0, 200);
+        Overlay.IsVisible = false;
+    }
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+    // ZMĚNA OBSAHU
+    private void Page1(object sender, EventArgs e) => ChangePage("Stránka 1");
+    private void Page2(object sender, EventArgs e) => ChangePage("Stránka 2");
+    private void Page3(object sender, EventArgs e) => ChangePage("Stránka 3");
+    private void Page4(object sender, EventArgs e) => ChangePage("Stránka 4");
+    private void Page5(object sender, EventArgs e) => ChangePage("Stránka 5");
+    private void Page6(object sender, EventArgs e) => ChangePage("Stránka 6");
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
-        }
+    private async void ChangePage(string text)
+    {
+        ContentLabel.Text = text;
+
+        await Drawer.TranslateTo(-220, 0, 150);
+        Overlay.IsVisible = false;
     }
 }
