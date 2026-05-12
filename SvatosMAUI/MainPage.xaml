@@ -1,57 +1,54 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="SvatosMAUI.MainPage">
+             x:Class="SvatosMAUI.MainPage"
+             Title="Domů"
+             BackgroundColor="#F0F0F0">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
 
-    <Grid>
+            <Label Text="🚀 Vítejte v Svatos APP" 
+                   FontSize="32" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="HotPink" />
 
-        <!-- HLAVNÍ OBSAH -->
-        <VerticalStackLayout Padding="20" Spacing="15">
+            <Border StrokeThickness="0" 
+                    BackgroundColor="White" 
+                    Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
 
-            <!-- ☰ tlačítko -->
-            <Button Text="☰ Menu"
-                    Clicked="OpenMenu"/>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="👤 Vývojář: Svatoš" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center" 
+                           TextColor="#333333" />
+                    <Label Text="Tato aplikace je ukázkou moderního MAUI vývoje s bočním menu." 
+                           HorizontalTextAlignment="Center" 
+                           TextColor="#555555" />
+                </VerticalStackLayout>
+            </Border>
 
-            <!-- tady se mění stránky -->
-            <Label x:Name="ContentLabel"
-                   Text="Domovská stránka"
-                   FontSize="24"
-                   HorizontalOptions="Center"/>
-
-        </VerticalStackLayout>
-
-        <!-- tmavé pozadí -->
-        <BoxView x:Name="Overlay"
-                 BackgroundColor="Black"
-                 Opacity="0.4"
-                 IsVisible="False">
-            <BoxView.GestureRecognizers>
-                <TapGestureRecognizer Tapped="CloseMenu"/>
-            </BoxView.GestureRecognizers>
-        </BoxView>
-
-        <!-- MENU -->
-        <Grid x:Name="Drawer"
-              WidthRequest="220"
-              BackgroundColor="White"
-              TranslationX="-220"
-              HorizontalOptions="Start">
-
-            <VerticalStackLayout Padding="20" Spacing="10">
-
-                <Label Text="Menu" FontSize="20" FontAttributes="Bold"/>
-
-                <Button Text="Stránka 1" Clicked="Page1"/>
-                <Button Text="Stránka 2" Clicked="Page2"/>
-                <Button Text="Stránka 3" Clicked="Page3"/>
-                <Button Text="Stránka 4" Clicked="Page4"/>
-                <Button Text="Stránka 5" Clicked="Page5"/>
-                <Button Text="Stránka 6" Clicked="Page6"/>
-
+            <Label Text="Co najdete v menu?" 
+                   FontSize="22" 
+                   FontAttributes="Bold" 
+                   TextColor="Black" />
+            <VerticalStackLayout Spacing="10">
+                <Label Text="• Rychlá hra na postřeh" FontSize="16" TextColor="Black" />
+                <Label Text="• Databáze nejlepších vtipů" FontSize="16" TextColor="Black" />
+                <Label Text="• Mood-O-Meter pro učitele" FontSize="16" TextColor="Black" />
+                <Label Text="• Bezpečné ukládání poznámek" FontSize="16" TextColor="Black" />
             </VerticalStackLayout>
 
-        </Grid>
+            <Button Text="ZAČÍT PROHLÍDKU" 
+                    BackgroundColor="HotPink" 
+                    TextColor="White"
+                    CornerRadius="25"
+                    HeightRequest="60"
+                    Clicked="OnExploreClicked" />
 
-    </Grid>
-
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

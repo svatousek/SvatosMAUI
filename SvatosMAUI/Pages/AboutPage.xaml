@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SvatosMAUI.Pages.AboutPage"
+             Title="AboutPage">
+    <VerticalStackLayout Padding="40" Spacing="30" VerticalOptions="Center">
+    <Label Text="⚠️ VAROVÁNÍ" 
+               TextColor="Orange" 
+               FontSize="40" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center" />
+
+    <Label Text="Tato sekce obsahuje vysoce návykový obsah týkající se kukuřice a zemědělství. Vstupem potvrzuješ, že miluješ popcorn." 
+               TextColor="White"
+               HorizontalTextAlignment="Center"
+               FontSize="18" />
+
+    <Button Text="VSTOUPIT NA VLASTNÍ NEBEZPEČÍ" 
+                BackgroundColor="Orange" 
+                TextColor="Black"
+                FontAttributes="Bold"
+                HeightRequest="60"
+                CornerRadius="10"
+                Clicked="OnCornClicked" />
+
+    <Label Text="18+ (Doporučený věk pro konzumaci vařené kukuřice)" 
+               TextColor="Gray" 
+               FontSize="12" 
+               HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+</ContentPage>

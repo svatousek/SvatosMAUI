@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SvatosMAUI.Pages.MoodPage"
+             Title="MoodPage">
+    
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+        <Label Text="Jak se dnes cítíte, pane učiteli?" 
+               FontSize="24" 
+               HorizontalOptions="Center" 
+               FontAttributes="Bold" />
+
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+            <Button Text="😇" FontSize="40" Clicked="OnMoodClicked" BackgroundColor="#E0E0E0" WidthRequest="80" HeightRequest="80" />
+            <Button Text="😐" FontSize="40" Clicked="OnMoodClicked" BackgroundColor="#E0E0E0" WidthRequest="80" HeightRequest="80" />
+            <Button Text="🤯" FontSize="40" Clicked="OnMoodClicked" BackgroundColor="#E0E0E0" WidthRequest="80" HeightRequest="80" />
+        </HorizontalStackLayout>
+
+        <Border StrokeThickness="2" Stroke="Black" Padding="20">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15" />
+            </Border.StrokeShape>
+
+            <Label x:Name="ResultLabel" 
+                   Text="Vyberte náladu pro analýzu..." 
+                   FontSize="18" 
+                   HorizontalTextAlignment="Center" />
+        </Border>
+
+        <Label x:Name="GradeLabel" 
+               Text="" 
+               FontSize="50" 
+               TextColor="Red" 
+               HorizontalOptions="Center" 
+               FontAttributes="Bold" />
+
+    </VerticalStackLayout>
+</ContentPage>

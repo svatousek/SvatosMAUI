@@ -1,14 +1,40 @@
-<?xml version="1.0" encoding="UTF-8" ?>
 <Shell
     x:Class="SvatosMAUI.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:SvatosMAUI"
-    Title="SvatosMAUI">
+    xmlns:pages="clr-namespace:SvatosMAUI.Pages"
+    Title="SvatosMAUI"
+    FlyoutBehavior="Flyout">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="HotPink" HeightRequest="150">
+            <Label Text="SVATOS MAUI APP" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" FontSize="24" FontAttributes="Bold"/>
+        </Grid>
+    </Shell.FlyoutHeader>
 
+    <FlyoutItem Title="Domů">
+        <ShellContent ContentTemplate="{DataTemplate local:MainPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Rychlá Hra">
+        <ShellContent ContentTemplate="{DataTemplate pages:GamePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Vtipomát">
+        <ShellContent ContentTemplate="{DataTemplate pages:JokePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Učitelský Mood">
+        <ShellContent ContentTemplate="{DataTemplate pages:MoodPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Poznámky">
+        <ShellContent ContentTemplate="{DataTemplate pages:NotePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Tajná sekce">
+        <ShellContent ContentTemplate="{DataTemplate pages:AboutPage}" />
+    </FlyoutItem>
+    
 </Shell>

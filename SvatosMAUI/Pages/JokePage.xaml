@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SvatosMAUI.Pages.JokePage"
+             Title="JokePage">
+    
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+        <Label Text="Směj se!" 
+               FontSize="30" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center" 
+               TextColor="HotPink" />
+
+        <Border StrokeThickness="2" 
+                Stroke="HotPink" 
+                Padding="20" 
+                MinimumHeightRequest="150">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+
+            <Label x:Name="JokeLabel" 
+                   Text="Klikni a uvidíš..." 
+                   FontSize="18" 
+                   HorizontalTextAlignment="Center" 
+                   VerticalOptions="Center" />
+        </Border>
+
+        <Button Text="DALŠÍ VTIP 🤣" 
+                Clicked="OnNextJokeClicked" 
+                BackgroundColor="HotPink" 
+                TextColor="White"
+                HeightRequest="60"
+                CornerRadius="30" />
+
+    </VerticalStackLayout>
+</ContentPage>
